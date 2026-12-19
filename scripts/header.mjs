@@ -2,10 +2,38 @@ import { writeFileSync } from 'node:fs';
 
 const W = 1280;
 const H = 400;
-const THEMES = {
-  dark: { bg1: '#05060b', bg2: '#0d1020', ink: '#f2f2f2', soft: '#9aa3b5', star: '#ffffff', accent: '#ff2a2a', glow: '#ff2a2a', orbit: '#ffffff' },
-  light: { bg1: '#f6f6f4', bg2: '#e7e7ea', ink: '#111216', soft: '#5d6270', star: '#7b8190', accent: '#e81818', glow: '#ff6a5a', orbit: '#111216' },
+const PHASES = {
+  night: {
+    greeting: "GOOD NIGHT, I'M",
+    dark: { sky: ['#05060b', '#0d1020', '#140f22'], stars: 1, clouds: 0, sun: null, ink: '#f2f2f2', soft: '#9aa3b5', star: '#ffffff', accent: '#ff2a2a', glow: '#ff2a2a', orbit: '#ffffff', disc: '#05060b' },
+    light: { sky: ['#eef0f6', '#e3e6ef', '#d9dde9'], stars: 0.8, clouds: 0, sun: null, ink: '#111216', soft: '#4f5566', star: '#6d7488', accent: '#e81818', glow: '#ff6a5a', orbit: '#111216', disc: '#f6f6f4' },
+  },
+  dawn: {
+    greeting: "GOOD MORNING, I'M",
+    dark: { sky: ['#0b1230', '#3b2a5e', '#ff8f5e'], stars: 0.35, clouds: 0.22, cloud: '#ffd2c2', sun: { x: 1160, y: 430, r: 150, color: '#ffb37a' }, ink: '#ffffff', soft: '#e7d8ea', star: '#ffffff', accent: '#ff3b30', glow: '#ff8a5c', orbit: '#ffffff', disc: '#1a1430' },
+    light: { sky: ['#fbf1ea', '#f7dccf', '#ffc09a'], stars: 0, clouds: 0.45, cloud: '#ffffff', sun: { x: 1160, y: 430, r: 150, color: '#ff9a5c' }, ink: '#1b1416', soft: '#5e4a4f', star: '#9a8590', accent: '#e81818', glow: '#ff8a5c', orbit: '#1b1416', disc: '#fff7f1' },
+  },
+  day: {
+    greeting: "HELLO, I'M",
+    dark: { sky: ['#0d2547', '#1c4f86', '#5fa6dc'], stars: 0, clouds: 0.5, cloud: '#ffffff', sun: { x: 1190, y: 40, r: 120, color: '#fff1b8' }, ink: '#ffffff', soft: '#d6e7f7', star: '#ffffff', accent: '#ff3b30', glow: '#ffd27a', orbit: '#ffffff', disc: '#0d2547' },
+    light: { sky: ['#f4f9ff', '#e2effc', '#cfe5fa'], stars: 0, clouds: 0.8, cloud: '#ffffff', sun: { x: 1190, y: 40, r: 120, color: '#ffd76a' }, ink: '#0f1a2a', soft: '#44546b', star: '#8090a8', accent: '#e81818', glow: '#ffc94a', orbit: '#0f1a2a', disc: '#f7fbff' },
+  },
+  dusk: {
+    greeting: "GOOD EVENING, I'M",
+    dark: { sky: ['#120a24', '#57204e', '#ff6a3a'], stars: 0.5, clouds: 0.25, cloud: '#ffb39a', sun: { x: 1120, y: 440, r: 160, color: '#ff7a3d' }, ink: '#ffffff', soft: '#ecd3df', star: '#ffffff', accent: '#ff2a2a', glow: '#ff6a3a', orbit: '#ffffff', disc: '#1c0f26' },
+    light: { sky: ['#f8eef5', '#f2d3de', '#ffb593'], stars: 0, clouds: 0.4, cloud: '#ffffff', sun: { x: 1120, y: 440, r: 160, color: '#ff7a3d' }, ink: '#1c1218', soft: '#5f4652', star: '#9a8090', accent: '#e81818', glow: '#ff7a3d', orbit: '#1c1218', disc: '#fff4f6' },
+  },
 };
+
+function phaseNow() {
+  if (process.env.PHASE) return process.env.PHASE;
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: process.env.PROFILE_TZ ?? 'Europe/Kyiv' }).format(new Date()));
+  if (hour >= 5 && hour < 9) return 'dawn';
+  if (hour >= 9 && hour < 17) return 'day';
+  if (hour >= 17 && hour < 21) return 'dusk';
+  return 'night';
+}
+
 const LINES = [
   'Software engineer',
   'React, Vue and Svelte when the project asks',
@@ -30,7 +58,7 @@ function stars(theme) {
     const delay = (random() * 6).toFixed(2);
     const duration = (3 + random() * 5).toFixed(2);
     const base = (0.25 + random() * 0.6).toFixed(2);
-    out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${theme.star}" opacity="${base}" style="animation: twinkle ${duration}s ${delay}s ease-in-out infinite"/>`);
+    out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${theme.star}" opacity="${(base * theme.stars).toFixed(2)}" style="animation: twinkle ${duration}s ${delay}s ease-in-out infinite"/>`);
   }
   return out.join('');
 }
@@ -60,8 +88,24 @@ function typed(theme) {
   };
 }
 
-function header(name) {
-  const t = THEMES[name];
+function clouds(t) {
+  if (!t.clouds) return '';
+  const puffs = [
+    [140, 70, 1.0], [520, 40, 0.8], [880, 110, 1.2], [1180, 300, 0.9], [330, 330, 1.1], [700, 360, 0.7],
+  ];
+  const one = puffs
+    .map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="90" ry="22"/><ellipse cx="-34" cy="-14" rx="44" ry="24"/><ellipse cx="22" cy="-20" rx="52" ry="30"/></g>`)
+    .join('');
+  return `<g class="clouds" fill="${t.cloud}" opacity="${t.clouds}" filter="url(#soft)">${one}<g transform="translate(${W} 0)">${one}</g></g>`;
+}
+
+function sun(t) {
+  if (!t.sun) return '';
+  return `<circle cx="${t.sun.x}" cy="${t.sun.y}" r="${t.sun.r * 2.6}" fill="url(#sunHalo)"/><circle cx="${t.sun.x}" cy="${t.sun.y}" r="${t.sun.r * 0.42}" fill="${t.sun.color}" opacity=".9"/>`;
+}
+
+function header(name, phase) {
+  const t = PHASES[phase][name];
   const lines = typed(t);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Andriy Kulakovskyi — software engineer, author of the tectra UI kit">
 <style>
@@ -87,10 +131,13 @@ function header(name) {
   @keyframes meteor { 0% { opacity: 0; transform: translate(520px, 20px) } 2% { opacity: 1 } 9% { opacity: 0; transform: translate(760px, 100px) } 100% { opacity: 0; transform: translate(760px, 100px) } }
   .glow { animation: pulse 4s ease-in-out infinite }
   .far { animation: drift 120s linear infinite }
+  .clouds { animation: drift 160s linear infinite }
   ${lines.css}
 </style>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.bg1}"/><stop offset="1" stop-color="${t.bg2}"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.sky[0]}"/><stop offset=".58" stop-color="${t.sky[1]}"/><stop offset="1" stop-color="${t.sky[2]}"/></linearGradient>
+  <radialGradient id="sunHalo"><stop offset="0" stop-color="${t.sun ? t.sun.color : '#000'}" stop-opacity=".55"/><stop offset=".35" stop-color="${t.sun ? t.sun.color : '#000'}" stop-opacity=".18"/><stop offset="1" stop-color="${t.sun ? t.sun.color : '#000'}" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
   <radialGradient id="planet" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="${t.accent}" stop-opacity=".95"/><stop offset=".55" stop-color="${t.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>
   <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${t.glow}" stop-opacity=".35"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
   <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.star}" stop-opacity="0"/><stop offset="1" stop-color="${t.star}"/></linearGradient>
@@ -99,13 +146,15 @@ function header(name) {
 </defs>
 <g clip-path="url(#frame)">
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
+  ${sun(t)}
+  ${clouds(t)}
   <g class="far">${stars(t)}<g transform="translate(${W} 0)">${(() => { seed = 7; return stars(t); })()}</g></g>
   <circle cx="1010" cy="200" r="230" fill="url(#halo)" class="glow"/>
   <ellipse cx="1010" cy="200" rx="215" ry="76" fill="none" stroke="${t.orbit}" stroke-opacity=".16" stroke-dasharray="2 7" transform="rotate(-14 1010 200)" class="flow"/>
   <ellipse cx="1010" cy="200" rx="180" ry="62" fill="none" stroke="${t.accent}" stroke-opacity=".5" stroke-width="1.4" transform="rotate(-14 1010 200)"/>
   <ellipse cx="1010" cy="200" rx="180" ry="62" fill="none" stroke="${t.accent}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="60 1200" transform="rotate(-14 1010 200)" class="comet" opacity=".7"/>
   <circle cx="1010" cy="200" r="58" fill="url(#planet)"/>
-  <circle cx="1010" cy="200" r="34" fill="${t.bg1}" stroke="${t.accent}" stroke-width="2"/>
+  <circle cx="1010" cy="200" r="34" fill="${t.disc}" stroke="${t.accent}" stroke-width="2"/>
   <path d="M 1002 188 l 17 12 l -17 12" fill="none" stroke="${t.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="rotate(-14 1010 200)"><g>
     <path d="M -12 -5 L 13 0 L -12 5 L -7 0 Z" fill="${t.ink}"/>
@@ -115,7 +164,7 @@ function header(name) {
   <g class="meteor"><line x1="0" y1="0" x2="120" y2="40" stroke="url(#trail)" stroke-width="2" stroke-linecap="round"/></g>
   <g class="meteor m2"><line x1="0" y1="0" x2="90" y2="30" stroke="url(#trail)" stroke-width="1.6" stroke-linecap="round"/></g>
   <g transform="translate(72 0)">
-    <text x="0" y="118" class="kicker in1">HELLO, I'M</text>
+    <text x="0" y="118" class="kicker in1">${PHASES[phase].greeting}</text>
     <text x="-4" y="192" class="name in2">ANDRIY</text>
     <text x="-4" y="262" class="name in2">KULAKOVSKYI</text>
     <g transform="translate(0 296)"><g class="in3">
@@ -129,5 +178,7 @@ function header(name) {
 `;
 }
 
-for (const name of Object.keys(THEMES)) writeFileSync(new URL(`../assets/header-${name}.svg`, import.meta.url), header(name));
-console.log('header written');
+const phase = phaseNow();
+const prefix = process.env.HEADER_PREFIX ?? 'header';
+for (const name of ['dark', 'light']) writeFileSync(new URL(`../assets/${prefix}-${name}.svg`, import.meta.url), header(name, phase));
+console.log(`header written: ${phase}`);

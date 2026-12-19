@@ -1,7 +1,7 @@
 <a href="https://tectra-ng.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=2" />
-    <img alt="Andriy Kulakovskyi — software engineer, author of the tectra UI kit" src="assets/header-light.svg?v=2" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=3" />
+    <img alt="Andriy Kulakovskyi — software engineer, author of the tectra UI kit" src="assets/header-light.svg?v=3" width="100%" />
   </picture>
 </a>
 
@@ -36,7 +36,7 @@ I'm a software engineer: I build front ends in Angular, React, Vue and Svelte, a
   <img alt="A snake eating the contribution graph" src="assets/snake-light.svg" width="100%" />
 </picture>
 
-<sub>Both refresh every night with GitHub Actions.</sub>
+<sub>Stats and snake refresh every night with GitHub Actions, and the header follows the time of day: dawn, day, dusk and night.</sub>
 
 ## What I'm building
 
