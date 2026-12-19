@@ -1,7 +1,7 @@
 <a href="https://tectra-ng.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
-    <img alt="Andriy Kulakovskyi — Angular developer, author of the tectra UI kit" src="assets/header-light.svg" width="100%" />
+    <img alt="Andriy Kulakovskyi — software engineer, author of the tectra UI kit" src="assets/header-light.svg" width="100%" />
   </picture>
 </a>
 
@@ -12,7 +12,7 @@
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=kulakovskyi&style=flat-square&color=24292f&label=profile%20views" />
 </p>
 
-I build Angular interfaces and the kit I build them with, reach for React, Vue or Svelte when a project asks, and write the back ends behind them on NestJS, Express and .NET. **[tectra](https://tectra-ng.com)** is my open-source Angular UI kit: 175 standalone components on signals, its own design tokens, themes and icons, server rendering and a docs site. Around it I make landings that push the browser a little — WebGL scroll stories, 3D scenes and pixel worlds — each one built from live tectra components.
+I'm a software engineer: I build front ends in Angular, React, Vue and Svelte, and the back ends behind them on NestJS, Express and .NET. **[tectra](https://tectra-ng.com)** is my open-source Angular UI kit: 175 standalone components on signals, its own design tokens, themes and icons, server rendering and a docs site. Around it I make landings that push the browser a little — WebGL scroll stories, 3D scenes and pixel worlds — each one built from live tectra components.
 
 ## Say hello
 

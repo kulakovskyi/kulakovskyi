@@ -7,7 +7,7 @@ const THEMES = {
   light: { bg1: '#f6f6f4', bg2: '#e7e7ea', ink: '#111216', soft: '#5d6270', star: '#7b8190', accent: '#e81818', glow: '#ff6a5a', orbit: '#111216' },
 };
 const LINES = [
-  'Angular developer',
+  'Software engineer',
   'React, Vue and Svelte when the project asks',
   'NestJS, Express and .NET on the back end',
   'author of tectra — 175 components on signals',
@@ -63,7 +63,7 @@ function typed(theme) {
 function header(name) {
   const t = THEMES[name];
   const lines = typed(t);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Andriy Kulakovskyi — Angular developer, author of the tectra UI kit">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Andriy Kulakovskyi — software engineer, author of the tectra UI kit">
 <style>
   .name { font: 700 64px/1 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.14em; fill: ${t.ink} }
   .kicker { font: 600 15px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0.32em; fill: ${t.accent} }
