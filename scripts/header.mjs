@@ -106,7 +106,7 @@ function header(name) {
   <ellipse cx="1010" cy="200" rx="180" ry="62" fill="none" stroke="${t.accent}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="60 1200" transform="rotate(-14 1010 200)" class="comet" opacity=".7"/>
   <circle cx="1010" cy="200" r="58" fill="url(#planet)"/>
   <circle cx="1010" cy="200" r="34" fill="${t.bg1}" stroke="${t.accent}" stroke-width="2"/>
-  <path d="M 996 188 l 18 12 l -18 12" fill="none" stroke="${t.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 1002 188 l 17 12 l -17 12" fill="none" stroke="${t.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="rotate(-14 1010 200)"><g>
     <path d="M -12 -5 L 13 0 L -12 5 L -7 0 Z" fill="${t.ink}"/>
     <path d="M -10 -2.5 L -30 0 L -10 2.5 Z" fill="${t.accent}"><animate attributeName="opacity" values="1;.35;1" dur=".2s" repeatCount="indefinite"/></path>
