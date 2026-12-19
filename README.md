@@ -16,15 +16,15 @@ I build Angular interfaces and the kit I build them with, reach for React, Vue o
 
 ## What I'm building
 
-| | Project | What it is |
-| --- | --- | --- |
-| 🧩 | **[tectra](https://tectra-ng.com)** | The Angular UI kit: forms, data tables, overlays, charts without a chart library, a rich text and a code editor, QR codes, flags and brand icons. Zoneless, signals, one set of tokens. `npm i tectra-ng` [Code →](https://github.com/kulakovskyi/tectra-ng) |
-| 🚀 | **[Launch](https://launch.tectra-ng.com)** | The kit as a rocket launch: one WebGL scroll from a launch pad through orbit into a black hole, with music made in the browser. [Code →](https://github.com/kulakovskyi/tectra-launch) |
-| 🎨 | **[Artboard](https://artboard.tectra-ng.com)** | A landing that plays like a design file: boards on a canvas, a scroll-driven camera and a voxel mascot. [Code →](https://github.com/kulakovskyi/tectra-artboard) |
-| 🌸 | **[Meadow](https://meadow.tectra-ng.com)** | A living meadow in the browser: wind, seasons, weather and flowers every visitor plants for everyone. [Code →](https://github.com/kulakovskyi/tectra-meadow) |
-| 🏝️ | **[Island](https://island.tectra-ng.com)** | The kit as a pixel-art island city you can sail around and explore district by district. [Code →](https://github.com/kulakovskyi/tectra-island) |
-| 🪑 | **[Showroom](https://showroom.tectra-ng.com)** | A 3D storefront from one JSON file: products in a live studio, recoloured and put in a room. [Code →](https://github.com/kulakovskyi/tectra-showroom) |
-| 🌿 | **[Moss](https://moss.tectra-ng.com)** | A calm admin and CRM template: contacts, deals, reports and a landing, ready to fork. [Code →](https://github.com/kulakovskyi/tectra-moss) |
+| Project | What it is |
+| --- | --- |
+| **[tectra](https://tectra-ng.com)** | The Angular UI kit: forms, data tables, overlays, charts without a chart library, a rich text and a code editor, QR codes, flags and brand icons. Zoneless, signals, one set of tokens. `npm i tectra-ng` [Code →](https://github.com/kulakovskyi/tectra-ng) |
+| **[Launch](https://launch.tectra-ng.com)** | The kit as a rocket launch: one WebGL scroll from a launch pad through orbit into a black hole, with music made in the browser. [Code →](https://github.com/kulakovskyi/tectra-launch) |
+| **[Artboard](https://artboard.tectra-ng.com)** | A landing that plays like a design file: boards on a canvas, a scroll-driven camera and a voxel mascot. [Code →](https://github.com/kulakovskyi/tectra-artboard) |
+| **[Meadow](https://meadow.tectra-ng.com)** | A living meadow in the browser: wind, seasons, weather and flowers every visitor plants for everyone. [Code →](https://github.com/kulakovskyi/tectra-meadow) |
+| **[Island](https://island.tectra-ng.com)** | The kit as a pixel-art island city you can sail around and explore district by district. [Code →](https://github.com/kulakovskyi/tectra-island) |
+| **[Showroom](https://showroom.tectra-ng.com)** | A 3D storefront from one JSON file: products in a live studio, recoloured and put in a room. [Code →](https://github.com/kulakovskyi/tectra-showroom) |
+| **[Moss](https://moss.tectra-ng.com)** | A calm admin and CRM template: contacts, deals, reports and a landing, ready to fork. [Code →](https://github.com/kulakovskyi/tectra-moss) |
 
 ## Stack
 
