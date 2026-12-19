@@ -36,9 +36,14 @@ I'm a software engineer: I build front ends in Angular, React, Vue and Svelte, a
   <img alt="A snake eating the contribution graph" src="assets/snake-light.svg" width="100%" />
 </picture>
 
-<sub>Stats and snake refresh every night with GitHub Actions, and the header follows the time of day: dawn, day, dusk and night.</sub>
+<sub>Stats and snake refresh every night with GitHub Actions, and the header and the city follow the time of day: dawn, day, dusk and night.</sub>
 
 ## What I'm building
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/city-dark.svg" />
+  <img alt="An isometric city of my projects: the tectra tower, the Launch pad with a rocket that takes off, Artboard with a billboard that repaints itself, Showroom, the Meadow park with a cherry tree, the Moss office and Island with a lighthouse. Lights come on at night." src="assets/city-light.svg" width="100%" />
+</picture>
 
 | Project | What it is |
 | --- | --- |
@@ -53,8 +58,8 @@ I'm a software engineer: I build front ends in Angular, React, Vue and Svelte, a
 ## Stack
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-  <img alt="Angular, React, Vue, Svelte, TypeScript, JavaScript, Nx, Three.js, WebGL, Node.js, NestJS, Express, .NET, Sass, Vitest, GitHub Actions, Cloudflare, Figma, Git" src="assets/stack-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=2" />
+  <img alt="My stack as a solar system around tectra. Front end: Angular, React, Vue, Svelte, TypeScript, JavaScript. Back end: Node.js, NestJS, Express, .NET. Tooling: Nx, Three.js, WebGL, Sass, Vitest, GitHub Actions, Cloudflare, Figma, Git." src="assets/stack-light.svg?v=2" width="100%" />
 </picture>
 
 <details>
