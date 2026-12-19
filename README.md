@@ -14,6 +14,30 @@
 
 I build Angular interfaces and the kit I build them with, reach for React, Vue or Svelte when a project asks, and write the back ends behind them on NestJS, Express and .NET. **[tectra](https://tectra-ng.com)** is my open-source Angular UI kit: 175 standalone components on signals, its own design tokens, themes and icons, server rendering and a docs site. Around it I make landings that push the browser a little — WebGL scroll stories, 3D scenes and pixel worlds — each one built from live tectra components.
 
+## Say hello
+
+<p>
+  <a href="https://tectra-ng.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-site-dark.svg" /><img alt="tectra-ng.com" src="assets/contact-site-light.svg" height="44" /></picture></a>
+  <a href="https://t.me/kulakovskyii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-telegram-dark.svg" /><img alt="Telegram" src="assets/contact-telegram-light.svg" height="44" /></picture></a>
+  <a href="https://linkedin.com/in/andrii-kulakovskyi-4295ba282"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-linkedin-dark.svg" /><img alt="LinkedIn" src="assets/contact-linkedin-light.svg" height="44" /></picture></a>
+  <a href="https://www.instagram.com/kulakovskyii/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-instagram-dark.svg" /><img alt="Instagram" src="assets/contact-instagram-light.svg" height="44" /></picture></a>
+  <a href="mailto:kulakovskyii@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-gmail-dark.svg" /><img alt="Email" src="assets/contact-gmail-light.svg" height="44" /></picture></a>
+</p>
+
+## This year
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+  <img alt="Contributions, commits, pull requests, streaks, stars and top languages" src="assets/stats-light.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+  <img alt="A snake eating the contribution graph" src="assets/snake-light.svg" width="100%" />
+</picture>
+
+<sub>Both refresh every night with GitHub Actions.</sub>
+
 ## What I'm building
 
 | Project | What it is |
@@ -32,30 +56,6 @@ I build Angular interfaces and the kit I build them with, reach for React, Vue o
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
   <img alt="Angular, React, Vue, Svelte, TypeScript, JavaScript, Nx, Three.js, WebGL, Node.js, NestJS, Express, .NET, Sass, Vitest, GitHub Actions, Cloudflare, Figma, Git" src="assets/stack-light.svg" width="100%" />
 </picture>
-
-## This year
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
-  <img alt="Contributions, commits, pull requests, streaks, stars and top languages" src="assets/stats-light.svg" width="100%" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
-  <img alt="A snake eating the contribution graph" src="assets/snake-light.svg" width="100%" />
-</picture>
-
-<sub>Both refresh every night with GitHub Actions.</sub>
-
-## Say hello
-
-<p>
-  <a href="https://tectra-ng.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-site-dark.svg" /><img alt="tectra-ng.com" src="assets/contact-site-light.svg" height="44" /></picture></a>
-  <a href="https://t.me/kulakovskyii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-telegram-dark.svg" /><img alt="Telegram" src="assets/contact-telegram-light.svg" height="44" /></picture></a>
-  <a href="https://linkedin.com/in/andrii-kulakovskyi-4295ba282"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-linkedin-dark.svg" /><img alt="LinkedIn" src="assets/contact-linkedin-light.svg" height="44" /></picture></a>
-  <a href="https://www.instagram.com/kulakovskyii/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-instagram-dark.svg" /><img alt="Instagram" src="assets/contact-instagram-light.svg" height="44" /></picture></a>
-  <a href="mailto:kulakovskyii@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-gmail-dark.svg" /><img alt="Email" src="assets/contact-gmail-light.svg" height="44" /></picture></a>
-</p>
 
 <details>
   <summary><sub>Looking for the docs?</sub></summary>
