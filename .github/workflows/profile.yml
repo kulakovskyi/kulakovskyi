@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   refresh:
-    name: Refresh header, city, stats and snake
+    name: Refresh header, stats and snake
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,10 +26,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Header and city for the time of day
-        run: |
-          node scripts/header.mjs
-          node scripts/city.mjs
+      - name: Header for the time of day
+        run: node scripts/header.mjs
       - name: Stats card
         if: github.event_name != 'schedule' || github.event.schedule == '17 4 * * *'
         env:
@@ -48,7 +46,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/header-*.svg assets/city-*.svg assets/stats-*.svg assets/snake-*.svg
+          git add assets/header-*.svg assets/stats-*.svg assets/snake-*.svg
           git diff --cached --quiet && exit 0
           git commit -m 'chore: refresh profile'
           git pull --rebase

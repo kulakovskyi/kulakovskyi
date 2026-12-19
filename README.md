@@ -36,24 +36,7 @@ I'm a software engineer: I build front ends in Angular, React, Vue and Svelte, a
   <img alt="A snake eating the contribution graph" src="assets/snake-light.svg" width="100%" />
 </picture>
 
-<sub>Stats and snake refresh every night with GitHub Actions, and the header and the city follow the time of day: dawn, day, dusk and night.</sub>
-
-## What I'm building
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/city-dark.svg" />
-  <img alt="An isometric city of my projects: the tectra tower, the Launch pad with a rocket that takes off, Artboard with a billboard that repaints itself, Showroom, the Meadow park with a cherry tree, the Moss office and Island with a lighthouse. Lights come on at night." src="assets/city-light.svg" width="100%" />
-</picture>
-
-| Project | What it is |
-| --- | --- |
-| **[tectra](https://tectra-ng.com)** | The Angular UI kit: forms, data tables, overlays, charts without a chart library, a rich text and a code editor, QR codes, flags and brand icons. Zoneless, signals, one set of tokens. `npm i tectra-ng` [Code →](https://github.com/kulakovskyi/tectra-ng) |
-| **[Launch](https://launch.tectra-ng.com)** | The kit as a rocket launch: one WebGL scroll from a launch pad through orbit into a black hole, with music made in the browser. [Code →](https://github.com/kulakovskyi/tectra-launch) |
-| **[Artboard](https://artboard.tectra-ng.com)** | A landing that plays like a design file: boards on a canvas, a scroll-driven camera and a voxel mascot. [Code →](https://github.com/kulakovskyi/tectra-artboard) |
-| **[Meadow](https://meadow.tectra-ng.com)** | A living meadow in the browser: wind, seasons, weather and flowers every visitor plants for everyone. [Code →](https://github.com/kulakovskyi/tectra-meadow) |
-| **[Island](https://island.tectra-ng.com)** | The kit as a pixel-art island city you can sail around and explore district by district. [Code →](https://github.com/kulakovskyi/tectra-island) |
-| **[Showroom](https://showroom.tectra-ng.com)** | A 3D storefront from one JSON file: products in a live studio, recoloured and put in a room. [Code →](https://github.com/kulakovskyi/tectra-showroom) |
-| **[Moss](https://moss.tectra-ng.com)** | A calm admin and CRM template: contacts, deals, reports and a landing, ready to fork. [Code →](https://github.com/kulakovskyi/tectra-moss) |
+<sub>Stats and snake refresh every night with GitHub Actions, and the header follows the time of day: dawn, day, dusk and night.</sub>
 
 ## Stack
 
