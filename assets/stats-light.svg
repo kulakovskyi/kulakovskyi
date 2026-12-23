@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="GitHub stats of kulakovskyi: Contributions in a year 427, Commits 381, Pull requests 38, Current streak 5, Longest streak 15, Stars 13">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="GitHub stats of kulakovskyi: Contributions in a year 427, Commits 381, Pull requests 38, Current streak 0, Longest streak 15, Stars 13">
 <style>
   .title { font: 700 13px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .28em; fill: #e81818 }
   .value { font: 700 30px/1 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #1f2328 }
@@ -30,7 +30,7 @@
   <text y="24" class="label">Pull requests</text>
 </g>
 <g class="rise" style="animation-delay:0.39s" transform="translate(28 184)">
-  <text class="value">5<tspan class="unit"> days</tspan></text>
+  <text class="value">0<tspan class="unit"> days</tspan></text>
   <text y="24" class="label">Current streak</text>
 </g>
 <g class="rise" style="animation-delay:0.47s" transform="translate(178 184)">
@@ -69,5 +69,5 @@
   <rect x="0" y="8" width="300" height="6" rx="3" fill="#e6eaef"/>
   <rect x="0" y="8" width="4.8" height="6" rx="3" fill="#f1e05a" class="grow" style="animation-delay:0.60s"/>
 </g>
-<text x="28" y="278" class="foot">Busiest day: 2026-11-05 · 92 contributions · updated 2026-12-22 by GitHub Actions</text>
+<text x="28" y="278" class="foot">Busiest day: 2026-11-05 · 92 contributions · updated 2026-12-23 by GitHub Actions</text>
 </svg>
